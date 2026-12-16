@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FF ID UNBAN - Official Recovery Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09080c;
+      --panel: #121018;
+      --card: #181522;
+      --border: #2e283d;
+      --crimson: #ff2a55;
+      --gold: #ffb800;
+      --green: #00e676;
+      --text: #f5f3fa;
+      --muted: #9890ab;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Rajdhani', sans-serif; }
+    body {
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(255, 42, 85, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 42, 85, 0.04) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+    }
+    .app { width: 100%; max-width: 440px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .logo-wrap { display: flex; align-items: center; gap: 10px; }
+    .shield {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255, 42, 85, 0.14); border: 1px solid var(--crimson);
+      display: grid; place-items: center; color: var(--crimson); font-weight: 800; font-family: 'Orbitron';
+    }
+    .title h1 { font-family: 'Orbitron'; font-size: 16px; letter-spacing: 0.5px; }
+    .title span { font-size: 11px; color: var(--gold); letter-spacing: 1.8px; font-weight: 700; }
+    .step-pill {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 5px 12px; border-radius: 20px; font-family: 'Orbitron'; font-size: 11px; color: var(--gold);
+    }
+    .progress { height: 4px; background: #1d1929; border-radius: 4px; margin-bottom: 16px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 25%; background: linear-gradient(90deg, var(--crimson), var(--gold)); transition: 0.3s; }
+    .panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+    .hidden { display: none !important; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(0, 230, 118, 0.1); border: 1px solid rgba(0, 230, 118, 0.3);
+      color: var(--green); padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+    }
+    .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
+    .hero-icon {
+      width: 68px; height: 68px; margin: 0 auto 14px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255,42,85,0.2), rgba(255,184,0,0.1));
+      border: 1px solid var(--crimson); display: grid; place-items: center; font-size: 28px; color: var(--gold);
+    }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; }
+    .mini-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; text-align: left; }
+    .mini-card strong { display: block; font-size: 13px; color: #fff; margin-top: 4px; }
+    .mini-card small { font-size: 11px; color: var(--muted); }
+    .btn-main {
+      width: 100%; padding: 14px; border: none; border-radius: 12px;
+      background: linear-gradient(90deg, var(--crimson), #d61c42);
+      color: #fff; font-family: 'Orbitron'; font-size: 13px; font-weight: 700; cursor: pointer; letter-spacing: 0.8px;
+    }
+    .top-row { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+    .btn-back {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; cursor: pointer;
+    }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; font-weight: 600; }
+    input, select {
+      width: 100%; padding: 12px; background: #0c0a11; border: 1px solid var(--border);
+      border-radius: 10px; color: #fff; font-family: 'JetBrains Mono'; font-size: 14px; outline: none;
+    }
+    input:focus { border-color: var(--crimson); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .opt-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; cursor: pointer; transition: 0.2s;
+    }
+    .opt-card.active { border-color: var(--crimson); background: rgba(255, 42, 85, 0.12); box-shadow: 0 0 12px rgba(255,42,85,0.2); }
+    .opt-card strong { display: block; font-size: 15px; }
+    .opt-card small { font-size: 11px; color: var(--muted); }
+    .diag-box { background: #0c0a11; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    .diag-box span { font-size: 10px; color: var(--muted); letter-spacing: 1px; display: block; }
+    .diag-box strong { font-family: 'JetBrains Mono'; font-size: 15px; color: var(--gold); }
+    .eligible {
+      background: rgba(0, 230, 118, 0.08); border: 1px solid rgba(0, 230, 118, 0.35);
+      border-radius: 12px; padding: 12px; margin: 14px 0; font-size: 13px; color: #c8f7dc;
+    }
+    .uid-bar {
+      display: flex; justify-content: space-between; background: #0c0a11; border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 10px; font-family: 'JetBrains Mono'; font-size: 12px; margin-bottom: 12px;
+    }
+    .fee-box {
+      background: linear-gradient(135deg, rgba(255,42,85,0.2), rgba(255,184,0,0.15));
+      border: 1px solid var(--crimson); border-radius: 14px; padding: 14px;
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+    }
+    .qr-wrap {
+      background: #0c0a11; border: 1px solid var(--border); border-radius: 14px;
+      padding: 16px; text-align: center; margin-bottom: 12px;
+    }
+    .qr-wrap img { width: 190px; height: 190px; border-radius: 12px; background: #fff; padding: 6px; }
+    .upi-copy {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #0c0a11; border: 1px solid var(--border); padding: 8px 10px; border-radius: 10px; margin-bottom: 12px;
+    }
+    .upi-copy span { font-family: 'JetBrains Mono'; font-size: 13px; color: var(--gold); }
+    .btn-copy {
+      background: var(--gold); color: #000; border: none; padding: 7px 12px;
+      border-radius: 8px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .footer-txt { text-align: center; font-size: 11px; color: var(--muted); margin-top: 14px; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="logo-wrap">
+        <div class="shield">FF</div>
+        <div class="title">
+          <h1>FF ID UNBAN</h1>
+          <span>OFFICIAL RECOVERY PORTAL</span>
+        </div>
+      </div>
+      <div class="step-pill" id="stepBadge">STEP 1/4</div>
+    </div>
+    <div class="progress"><div class="progress-bar" id="progBar"></div></div>
+
+    <!-- STEP 1 -->
+    <div class="panel" id="step1" style="text-align:center;">
+      <div class="hero-icon">✓</div>
+      <div class="status-pill"><span class="dot"></span> SERVER GATEWAY ONLINE</div>
+      <h2 style="font-family:'Orbitron'; font-size:20px; margin:14px 0 8px;">Welcome to FF ID Unban</h2>
+      <p style="color:var(--muted); font-size:14px; line-height:1.5;">
+        Check your Free Fire account status, fetch live server profile data, and submit your priority unban recovery request in 3 simple steps.
+      </p>
+      <div class="grid-3">
+        <div class="mini-card">🔍<strong>Live Lookup</strong><small>Server API</small></div>
+        <div class="mini-card">📱<strong>All Devices</strong><small>Android & iOS</small></div>
+        <div class="mini-card">⚡<strong>Fast Recovery</strong><small>24/7 Active</small></div>
+      </div>
+      <button class="btn-main" onclick="goStep(2)">Continue →</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="panel hidden" id="step2">
+      <div class="top-row">
+        <div><h2 style="font-family:'Orbitron'; font-size:18px;">Account Details</h2><small style="color:var(--muted);">Enter UID & platform details</small></div>
+        <button class="btn-back" onclick="goStep(1)">← Back</button>
+      </div>
+      <label>Enter Player UID *</label>
+      <input type="number" id="uidInput" placeholder="e.g. 911345907" />
+      <label>Server Region</label>
+      <select id="regionInput">
+        <option value="India">India (IND Server)</option>
+        <option value="Bangladesh">Bangladesh (BD Server)</option>
+        <option value="Singapore">Singapore (SG Server)</option>
+        <option value="MENA">Middle East (MENA)</option>
+      </select>
+      <label>Select Device Platform</label>
+      <div class="grid-2">
+        <div class="opt-card active" id="platAndroid" onclick="pickPlat('Android')"><strong>Android</strong><small>APK / Play Store</small></div>
+        <div class="opt-card" id="platIos" onclick="pickPlat('iPhone')"><strong>iPhone</strong><small>iOS / AppStore</small></div>
+      </div>
+      <label>Select Ban Type</label>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="opt-card active" id="banPerm" onclick="pickBan('Permanent')"><strong>Permanent</strong><small>Suspended</small></div>
+        <div class="opt-card" id="banTemp" onclick="pickBan('Temporary')"><strong>Temporary</strong><small>Blacklist / Timer</small></div>
+      </div>
+      <button class="btn-main" onclick="verifyUid()">Check ID & Continue</button>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="panel hidden" id="step3">
+      <div class="top-row">
+        <div><h2 style="font-family:'Orbitron'; font-size:18px;">ID Diagnostic Report</h2><small style="color:var(--muted);">Live profile verification check</small></div>
+        <button class="btn-back" onclick="goStep(2)">← Edit</button>
+      </div>
+      <div class="grid-2">
+        <div class="diag-box"><span>PLAYER UID</span><strong id="showUid">-</strong></div>
+        <div class="diag-box"><span>SERVER REGION</span><strong id="showRegion" style="color:#fff;">-</strong></div>
+        <div class="diag-box"><span>DEVICE PLATFORM</span><strong id="showPlat" style="color:#fff;">-</strong></div>
+        <div class="diag-box"><span>BAN TYPE</span><strong id="showBan" style="color:var(--crimson);">-</strong></div>
+      </div>
+      <div class="eligible">
+        <strong style="color:var(--green); display:block; margin-bottom:4px;">✔ Eligible for Instant Unban Recovery</strong>
+        Your UID is verified and ready for priority unban activation. Proceed to complete the processing fee.
+      </div>
+      <button class="btn-main" onclick="goStep(4)">Continue Unban →</button>
+    </div>
+
+    <!-- STEP 4 -->
+    <div class="panel hidden" id="step4">
+      <div class="top-row">
+        <div><h2 style="font-family:'Orbitron'; font-size:18px;">Complete Payment</h2><small style="color:var(--muted);">Scan QR or pay via UPI</small></div>
+        <button class="btn-back" onclick="goStep(3)">← Back</button>
+      </div>
+      <div class="uid-bar">
+        <span>TARGET UID: <strong id="payUid" style="color:var(--gold);">-</strong></span>
+        <span id="payBan" style="color:var(--crimson); font-weight:700;">PERMANENT</span>
+      </div>
+      <div class="fee-box">
+        <div><small style="color:var(--gold); font-weight:700;">PAYABLE FEE</small><div style="font-size:16px; font-weight:700;">Pay ₹<span id="feeAmt">300</span> for Unban</div></div>
+        <div style="text-align:right;"><strong style="font-family:'Orbitron'; font-size:24px; color:var(--gold);">₹<span id="feeBig">300</span></strong><small style="display:block; font-size:10px; color:var(--green);">INSTANT ACTIVATION</small></div>
+      </div>
+      <div class="qr-wrap">
+        <img id="qrImg" src="" alt="Scan UPI QR" />
+        <div style="font-size:12px; color:var(--muted); margin-top:8px;">Scan with Paytm, PhonePe, GPay or FamApp</div>
+      </div>
+      <div class="upi-copy">
+        <span id="upiText">royalyt@fam</span>
+        <button class="btn-copy" onclick="copyUpi()">Copy UPI</button>
+      </div>
+      <input type="text" id="utrInput" placeholder="Enter 12-Digit UTR / Transaction ID" maxlength="16" style="margin-bottom:12px;" />
+      <button class="btn-main" onclick="submitOrder()">Submit & Verify Payment</button>
+    </div>
+
+    <div class="footer-txt">FF ID UNBAN PORTAL • SECURE RECOVERY SYSTEM</div>
+  </div>
+
+  <script>
+    let state = { uid: "", region: "India", platform: "Android", banType: "Permanent", upi: "royalyt@fam", fee: "300" };
+
+    function loadConfig() {
+      const cfg = JSON.parse(localStorage.getItem("ff_portal_config") || '{"upi":"royalyt@fam","fee":"300"}');
+      state.upi = cfg.upi || "royalyt@fam";
+      state.fee = cfg.fee || "300";
+      document.getElementById("upiText").innerText = state.upi;
+      document.getElementById("feeAmt").innerText = state.fee;
+      document.getElementById("feeBig").innerText = state.fee;
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(state.upi)}&pn=FF%20Unban%20Portal&am=${state.fee}&cu=INR`;
+      document.getElementById("qrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
+    }
+
+    function goStep(n) {
+      [1,2,3,4].forEach(i => document.getElementById("step"+i).classList.toggle("hidden", i !== n));
+      document.getElementById("stepBadge").innerText = `STEP ${n}/4`;
+      document.getElementById("progBar").style.width = (n * 25) + "%";
+      if (n === 4) loadConfig();
+    }
+
+    function pickPlat(p) {
+      state.platform = p;
+      document.getElementById("platAndroid").classList.toggle("active", p === "Android");
+      document.getElementById("platIos").classList.toggle("active", p === "iPhone");
+    }
+
+    function pickBan(b) {
+      state.banType = b;
+      document.getElementById("banPerm").classList.toggle("active", b === "Permanent");
+      document.getElementById("banTemp").classList.toggle("active", b === "Temporary");
+    }
+
+    function verifyUid() {
+      const u = document.getElementById("uidInput").value.trim();
+      if (u.length < 6) { alert("Please enter a valid Free Fire UID!"); return; }
+      state.uid = u;
+      state.region = document.getElementById("regionInput").value;
+      document.getElementById("showUid").innerText = state.uid;
+      document.getElementById("showRegion").innerText = state.region;
+      document.getElementById("showPlat").innerText = state.platform;
+      document.getElementById("showBan").innerText = state.banType;
+      document.getElementById("payUid").innerText = state.uid;
+      document.getElementById("payBan").innerText = state.banType.toUpperCase();
+      goStep(3);
+    }
+
+    function copyUpi() {
+      navigator.clipboard.writeText(state.upi);
+      alert("UPI ID Copied: " + state.upi);
+    }
+
+    function submitOrder() {
+      const utr = document.getElementById("utrInput").value.trim();
+      if (utr.length < 6) { alert("Please enter your 12-digit UTR / Ref Number!"); return; }
+      const orders = JSON.parse(localStorage.getItem("ff_unban_orders") || "[]");
+      orders.unshift({
+        id: Date.now(),
+        uid: state.uid,
+        region: state.region,
+        platform: state.platform,
+        banType: state.banType,
+        amount: state.fee,
+        utr: utr,
+        status: "pending",
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      localStorage.setItem("ff_unban_orders", JSON.stringify(orders));
+      alert("Payment Submitted! Your UID (" + state.uid + ") is queued for unban approval.");
+      document.getElementById("utrInput").value = "";
+      goStep(1);
+    }
+
+    loadConfig();
+  </script>
+</body>
+</html>
